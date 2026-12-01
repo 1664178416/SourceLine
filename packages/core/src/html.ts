@@ -1,6 +1,6 @@
 const HTML_TAG_PATTERN = /<\/?([a-z][\w:-]*)\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/gi;
 const HTML_ATTRIBUTE_PATTERN = /\s+([^\s"'<>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
-const HIDDEN_STYLE_PATTERN = /\b(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/i;
+const HIDDEN_STYLE_PATTERN = /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!\s*important\s*)?(?:;|$)/i;
 const VOID_HTML_ELEMENTS = new Set([
   "area",
   "base",

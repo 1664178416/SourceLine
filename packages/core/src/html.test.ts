@@ -59,6 +59,20 @@ describe("htmlToText", () => {
     );
   });
 
+  it.each(["--display:none", "--visibility:hidden", "display:none-block"])(
+    "preserves visible content when a style is not a hidden declaration: %s",
+    (style) => {
+      expect(htmlToText(`<p style="${style}">Visible evidence.</p>`)).toBe("Visible evidence.");
+    }
+  );
+
+  it.each(["display:none", "color:red; display: none !important; color:blue", "visibility: hidden ! important"])(
+    "removes content with a hidden style declaration: %s",
+    (style) => {
+      expect(htmlToText(`<div style="${style}">Hidden evidence.</div><p>Visible evidence.</p>`)).toBe("Visible evidence.");
+    }
+  );
+
   it("removes complete hidden subtrees with nested matching tags", () => {
     const text = htmlToText(`<body>
       <div hidden>
