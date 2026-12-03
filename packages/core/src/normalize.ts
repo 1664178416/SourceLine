@@ -63,7 +63,10 @@ function normalizeClaimKey(text: string): string {
   return text
     .replace(/["']/g, "")
     .replace(/[()[\]{}]/g, " ")
-    .replace(/[.,;:!?\u3002\uff01\uff1f\uff1b\uff1a\uff0c\u3001]+/g, " ")
+    .replace(/[.,;:!?\u3002\uff01\uff1f\uff1b\uff1a\uff0c\u3001]/g, (punctuation, index, value: string) => {
+      const betweenDigits = /\d/.test(value[index - 1] ?? "") && /\d/.test(value[index + 1] ?? "");
+      return betweenDigits && /[.,:]/.test(punctuation) ? punctuation : " ";
+    })
     .replace(/\s+/g, " ")
     .trim()
     .toLowerCase();

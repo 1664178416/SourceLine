@@ -30,6 +30,13 @@ describe("normalizeClaimText", () => {
 });
 
 describe("dedupeClaims", () => {
+  it("keeps decimal values and numeric ratios distinct", () => {
+    const texts = ["The ratio is 1:2.", "The ratio is 1.2.", "The ratio is 1 2."];
+    const claims = dedupeClaims(texts.map((text, index) => ({ ...baseClaim, id: `claim-${index + 1}`, text })));
+
+    expect(claims.map((claim) => claim.text)).toEqual(texts);
+  });
+
   it("does not merge a comparison with a claim missing its operator", () => {
     const texts = ["The measured value is > 5.", "The measured value is 5.", "The measured value is < 5."];
     const claims = dedupeClaims(texts.map((text, index) => ({ ...baseClaim, id: `claim-${index + 1}`, text })));
