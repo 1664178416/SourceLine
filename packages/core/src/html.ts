@@ -152,7 +152,7 @@ function hasHiddenHtmlAttribute(tag: string): boolean {
     if (name === "aria-hidden" && value.toLowerCase() === "true") {
       return true;
     }
-    if (name === "style" && HIDDEN_STYLE_PATTERN.test(value)) {
+    if (name === "style" && HIDDEN_STYLE_PATTERN.test(value.replace(/\/\*[\s\S]*?\*\//g, " "))) {
       return true;
     }
   }

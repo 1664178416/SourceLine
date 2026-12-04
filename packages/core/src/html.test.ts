@@ -66,7 +66,12 @@ describe("htmlToText", () => {
     }
   );
 
-  it.each(["display:none", "color:red; display: none !important; color:blue", "visibility: hidden ! important"])(
+  it.each([
+    "display:none",
+    "color:red; display: none !important; color:blue",
+    "visibility: hidden ! important",
+    "display:none /* hidden by policy */"
+  ])(
     "removes content with a hidden style declaration: %s",
     (style) => {
       expect(htmlToText(`<div style="${style}">Hidden evidence.</div><p>Visible evidence.</p>`)).toBe("Visible evidence.");
