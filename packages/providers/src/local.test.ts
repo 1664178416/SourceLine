@@ -528,6 +528,8 @@ describe("createLocalSearchProvider", () => {
             <div hidden><h1>Hidden Attribute Title</h1><p>hiddenattronly text should not be indexed.</p></div>
             <section aria-hidden="true"><h1>Aria Hidden Title</h1><p>ariahiddenonly text should not be indexed.</p></section>
             <aside style="display:none"><h1>Display None Title</h1><p>displaynoneonly text should not be indexed.</p></aside>
+            <aside style="display:none /* hidden by policy */"><h1>Commented Display None Title</h1><p>commenteddisplaynoneonly text should not be indexed.</p></aside>
+            <aside style="display:none-block"><h1>Partial Display Title</h1><p>partialdisplayonly text stays visible.</p></aside>
             <div style="color:red; visibility: hidden"><h1>Visibility Hidden Title</h1><p>visibilityhiddenonly text should not be indexed.</p></div>
             <div hidden><div>nestedhiddenonly text should not be indexed.</div><p>hiddentailonly text should not be indexed.</p></div>
             <h1>Visible Published Title</h1>
@@ -549,6 +551,7 @@ describe("createLocalSearchProvider", () => {
         "hiddenattronly",
         "ariahiddenonly",
         "displaynoneonly",
+        "commenteddisplaynoneonly",
         "visibilityhiddenonly",
         "nestedhiddenonly",
         "hiddentailonly",
@@ -572,6 +575,12 @@ describe("createLocalSearchProvider", () => {
       const cache = JSON.parse(rawCache) as { entries?: Array<{ document?: { text?: string } }> };
 
       expect(hiddenResults).toEqual(hiddenTokens.map(() => []));
+      const partialResults = await provider.search({
+        claimId: "partial",
+        query: "partialdisplayonly",
+        maxResults: 1
+      });
+      expect(partialResults[0]?.snippet).toContain("partialdisplayonly text stays visible");
       expect(visibleResults[0]?.title).toContain("Head Published Title");
       expect(visibleResults[0]?.title).not.toContain("Comment Head Title");
       expect(visibleResults[0]?.title).not.toContain("Script Head Title");
@@ -586,7 +595,7 @@ describe("createLocalSearchProvider", () => {
       expect(visibleResults[0]?.title).not.toContain("Visibility Hidden Title");
       expect(visibleResults[0]?.snippet).toContain("Visible published evidence marker");
       expect(cache.entries?.[0]?.document?.text).toBe(
-        "Visible Published Title\n\nVisible published evidence marker should be indexed.\n\nVisible hidden-label evidence stays searchable."
+        "Partial Display Title\n\npartialdisplayonly text stays visible.\n\nVisible Published Title\n\nVisible published evidence marker should be indexed.\n\nVisible hidden-label evidence stays searchable."
       );
     } finally {
       await rm(rootDir, { recursive: true, force: true });

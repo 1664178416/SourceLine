@@ -26,7 +26,7 @@ const MAX_LOCAL_MATCHED_TERMS = 50;
 const LOCAL_SOURCE_READ_CHUNK_BYTES = 64_000;
 const HTML_TAG_PATTERN = /<\/?([a-z][\w:-]*)\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/gi;
 const HTML_ATTRIBUTE_PATTERN = /\s+([^\s"'<>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
-const HIDDEN_STYLE_PATTERN = /\b(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/i;
+const HIDDEN_STYLE_PATTERN = /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!\s*important\s*)?(?:;|$)/i;
 const VOID_HTML_ELEMENTS = new Set([
   "area",
   "base",
@@ -1658,7 +1658,7 @@ function hasHiddenHtmlAttribute(tag: string): boolean {
     if (name === "aria-hidden" && value.toLowerCase() === "true") {
       return true;
     }
-    if (name === "style" && HIDDEN_STYLE_PATTERN.test(value)) {
+    if (name === "style" && HIDDEN_STYLE_PATTERN.test(value.replace(/\/\*[\s\S]*?\*\//g, " "))) {
       return true;
     }
   }
