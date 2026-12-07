@@ -7,9 +7,9 @@ export function normalizeClaimText(text: string): string {
     .replace(/[\u201c\u201d]/g, '"')
     .replace(/[\u2010-\u2015]/g, "-")
     .replace(/^[ \t]*(?:>[ \t]*)+/gm, "")
-    .replace(/[`*_#]|-(?!\d)/g, " ")
+    .replace(/[`*_#]|-(?!\d|\.\d)/g, " ")
     .replace(/\s+/g, " ")
-    .replace(/\s+([.,;:!?])/g, "$1")
+    .replace(/\s+([,;:!?]|\.(?!\d))/g, "$1")
     .trim();
 
   return stripWrappingQuotes(normalized);

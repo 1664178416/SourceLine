@@ -18,7 +18,7 @@ describe("normalizeClaimText", () => {
       .toBe("First constraint: x > 5. Second constraint: x < 10.");
   });
 
-  it.each(["-5", "-0.5", "-1e-3"])("preserves negative numbers while removing Markdown list markers: %s", (value) => {
+  it.each(["-5", "-0.5", "-1e-3", "-.5", "-.25"])("preserves negative numbers while removing Markdown list markers: %s", (value) => {
     expect(normalizeClaimText(`- The measured value is ${value}.`)).toBe(`The measured value is ${value}.`);
   });
 
@@ -30,6 +30,13 @@ describe("normalizeClaimText", () => {
 });
 
 describe("dedupeClaims", () => {
+  it("keeps opposite signs distinct for decimals without a leading zero", () => {
+    const texts = ["The change is -.5 degrees.", "The change is .5 degrees."];
+    const claims = dedupeClaims(texts.map((text, index) => ({ ...baseClaim, id: `claim-${index + 1}`, text })));
+
+    expect(claims.map((claim) => claim.text)).toEqual(texts);
+  });
+
   it("keeps decimal values and numeric ratios distinct", () => {
     const texts = ["The ratio is 1:2.", "The ratio is 1.2.", "The ratio is 1 2."];
     const claims = dedupeClaims(texts.map((text, index) => ({ ...baseClaim, id: `claim-${index + 1}`, text })));
