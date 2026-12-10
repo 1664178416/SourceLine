@@ -137,11 +137,15 @@ function formatSafeHref(value: string): string | undefined {
   if (/^https?:\/\//i.test(trimmed)) {
     return /[\s<>]/.test(trimmed) || !isCredentiallessHttpUrl(trimmed) ? undefined : trimmed;
   }
-  if (!trimmed.startsWith("//") && !/^[a-z][a-z0-9+.-]*:/i.test(trimmed)) {
+  if (isWindowsDrivePath(trimmed) || (!trimmed.startsWith("//") && !/^[a-z][a-z0-9+.-]*:/i.test(trimmed))) {
     return trimmed.replace(/%/g, "%25").replace(/#/g, "%23").replace(/\?/g, "%3F");
   }
 
   return undefined;
+}
+
+function isWindowsDrivePath(value: string): boolean {
+  return /^[a-z]:[\\/]/i.test(value);
 }
 
 function hasHrefControlCharacters(value: string): boolean {

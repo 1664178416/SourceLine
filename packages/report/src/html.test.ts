@@ -262,7 +262,7 @@ describe("renderHtmlReport", () => {
               source: {
                 id: "source-1",
                 title: "Folder source",
-                path: "examples\\sources\\Folder (draft)\\local note.md",
+                path: "C:\\Evidence\\Folder (draft)\\local note.md",
                 retrievedAt: "2026-06-07T00:00:00.000Z"
               },
               relation: "supports",
@@ -278,7 +278,7 @@ describe("renderHtmlReport", () => {
 
     const html = renderHtmlReport(report);
 
-    expect(html).toContain('<a href="examples/sources/Folder (draft)/local note.md">Folder source</a>');
+    expect(html).toContain('<a href="C:/Evidence/Folder (draft)/local note.md">Folder source</a>');
   });
 
   it("encodes URL delimiters in local evidence paths", () => {
