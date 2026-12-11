@@ -229,7 +229,11 @@ describe("renderHtmlReport", () => {
     expect(html).not.toContain('href="//example.com/source"');
   });
 
-  it("normalizes local evidence paths in HTML links", () => {
+  it.each([
+    ["examples\\sources\\Folder (draft)\\local note.md", "examples/sources/Folder (draft)/local note.md"],
+    ["C:\\Evidence\\Folder (draft)\\local note.md", "file:///C:/Evidence/Folder%20(draft)/local%20note.md"],
+    ["D:/Evidence/notes#1%20.md", "file:///D:/Evidence/notes%231%2520.md"]
+  ])("normalizes local evidence paths in HTML links: %s", (path, href) => {
     const report: SourceLineReport = {
       schemaVersion: "1.0",
       input: {
@@ -262,7 +266,7 @@ describe("renderHtmlReport", () => {
               source: {
                 id: "source-1",
                 title: "Folder source",
-                path: "C:\\Evidence\\Folder (draft)\\local note.md",
+                path,
                 retrievedAt: "2026-06-07T00:00:00.000Z"
               },
               relation: "supports",
@@ -278,7 +282,7 @@ describe("renderHtmlReport", () => {
 
     const html = renderHtmlReport(report);
 
-    expect(html).toContain('<a href="C:/Evidence/Folder (draft)/local note.md">Folder source</a>');
+    expect(html).toContain(`<a href="${href}">Folder source</a>`);
   });
 
   it("encodes URL delimiters in local evidence paths", () => {

@@ -1,3 +1,4 @@
+import { pathToFileURL } from "node:url";
 import type { ClaimCheck, EvidenceItem, SourceLineReport } from "@sourceline/core";
 import { sanitizeReport } from "./sanitize.js";
 import { isCredentiallessHttpUrl } from "./url-safety.js";
@@ -384,7 +385,10 @@ function formatSafeHref(value: string): string | undefined {
   if (/^https?:\/\//i.test(trimmed)) {
     return /[\s<>]/.test(trimmed) || !isCredentiallessHttpUrl(trimmed) ? undefined : trimmed;
   }
-  if (isWindowsDrivePath(trimmed) || (!trimmed.startsWith("//") && !/^[a-z][a-z0-9+.-]*:/i.test(trimmed))) {
+  if (isWindowsDrivePath(trimmed)) {
+    return pathToFileURL(trimmed, { windows: true }).href;
+  }
+  if (!trimmed.startsWith("//") && !/^[a-z][a-z0-9+.-]*:/i.test(trimmed)) {
     return trimmed
       .replace(/\\/g, "/")
       .replace(/%/g, "%25")
