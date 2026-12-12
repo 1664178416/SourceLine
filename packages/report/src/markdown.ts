@@ -138,7 +138,7 @@ function formatSafeHref(value: string): string | undefined {
   if (/^https?:\/\//i.test(trimmed)) {
     return /[\s<>]/.test(trimmed) || !isCredentiallessHttpUrl(trimmed) ? undefined : trimmed;
   }
-  if (isWindowsDrivePath(trimmed)) {
+  if (isWindowsFilePath(trimmed)) {
     return pathToFileURL(trimmed, { windows: true }).href;
   }
   if (!trimmed.startsWith("//") && !/^[a-z][a-z0-9+.-]*:/i.test(trimmed)) {
@@ -148,8 +148,8 @@ function formatSafeHref(value: string): string | undefined {
   return undefined;
 }
 
-function isWindowsDrivePath(value: string): boolean {
-  return /^[a-z]:[\\/]/i.test(value);
+function isWindowsFilePath(value: string): boolean {
+  return /^[a-z]:[\\/]/i.test(value) || /^\\\\[^\\/]+[\\/][^\\/]+/.test(value);
 }
 
 function hasHrefControlCharacters(value: string): boolean {

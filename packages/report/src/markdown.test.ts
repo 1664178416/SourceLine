@@ -67,7 +67,8 @@ describe("renderMarkdownReport", () => {
     ["examples/sources/notes#1?.md", "examples/sources/notes%231%3F.md"],
     ["examples/sources/notes%20draft.md", "examples/sources/notes%2520draft.md"],
     ["C:\\Evidence\\notes#1?.md", "file:///C:/Evidence/notes%231%3F.md"],
-    ["D:/Evidence/local note%20.md", "file:///D:/Evidence/local%20note%2520.md"]
+    ["D:/Evidence/local note%20.md", "file:///D:/Evidence/local%20note%2520.md"],
+    ["\\\\server\\share\\notes#1?.md", "file://server/share/notes%231%3F.md"]
   ])("wraps complex local evidence paths in safe Markdown link destinations: %s", (path, destination) => {
     const report: SourceLineReport = {
       schemaVersion: "1.0",

@@ -232,7 +232,8 @@ describe("renderHtmlReport", () => {
   it.each([
     ["examples\\sources\\Folder (draft)\\local note.md", "examples/sources/Folder (draft)/local note.md"],
     ["C:\\Evidence\\Folder (draft)\\local note.md", "file:///C:/Evidence/Folder%20(draft)/local%20note.md"],
-    ["D:/Evidence/notes#1%20.md", "file:///D:/Evidence/notes%231%2520.md"]
+    ["D:/Evidence/notes#1%20.md", "file:///D:/Evidence/notes%231%2520.md"],
+    ["\\\\server\\share\\notes#1?.md", "file://server/share/notes%231%3F.md"]
   ])("normalizes local evidence paths in HTML links: %s", (path, href) => {
     const report: SourceLineReport = {
       schemaVersion: "1.0",
